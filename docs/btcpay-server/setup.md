@@ -35,7 +35,7 @@ You can use it for an online store, a point-of-sale app for in-person sales, inv
   </figure>
 </center>
 
-BTCPay Server uses port 49393, such as `https://192.168.1.100:49393`. Your browser will warn about the self-signed certificate the first time.
+BTCPay Server uses port 49393, such as `https://192.168.1.100:49393`. Your browser warns about the certificate the first time, unless you've installed your node's certificate authority. See [Using HTTPS](/device/https).
 
 **Change the password** once you're in, from your account settings in BTCPay. MyNode stops showing it once you've changed it. If you lose your password, go to the **BTCPay Server** section of the MyNode Settings page and use **Recover Administrator Access** to set a new one.
 
@@ -84,7 +84,7 @@ The simplest option is BTCPay's Tor address. You don't need to change your route
 3. **Point a domain at your home.** At your domain registrar, add an **A record** for a subdomain, such as `store.example.com`, with your home's public IP address as the value.
 4. **Allow the name on MyNode.** Add `store.example.com` under **Settings > Firewall > Allowed Host Names**. Without this, the domain shows a 421 error instead of your store. See [Allowed Host Names](/networking/allowed-host-names).
 
-MyNode's BTCPay Server uses a self-signed certificate, so visitors will see a security warning. For a store customers use, put it behind a reverse proxy that has a trusted certificate. Also check whether your home IP address changes, and use a dynamic DNS service if it does. See [BTCPay's guide to changing domains](https://docs.btcpayserver.org/Deployment/ChangeDomain/) for more.
+MyNode's BTCPay Server uses a certificate from your node's own certificate authority, which your customers' browsers don't trust, so they'll see a security warning. For a store customers use, put it behind a reverse proxy that has a trusted certificate. Also check whether your home IP address changes, and use a dynamic DNS service if it does. See [BTCPay's guide to changing domains](https://docs.btcpayserver.org/Deployment/ChangeDomain/) for more.
 
 Making a service reachable from the internet exposes it to everyone. Keep BTCPay Server updated and use a strong password.
 

@@ -37,7 +37,7 @@ Specter is especially useful for **multisig** wallets, where spending needs sign
   </figure>
 </center>
 
-Specter uses port 25441, such as `https://192.168.1.100:25441`. You need to be logged in to MyNode to use it, and your browser will warn about the self-signed certificate the first time.
+Specter uses port 25441, such as `https://192.168.1.100:25441`. You need to be logged in to MyNode to use it. Your browser warns about the certificate the first time, unless you've installed your node's certificate authority. See [Using HTTPS](/device/https).
 
 If you've already set your own Specter password, MyNode keeps it and shows it as user configured. You can set a new Specter password on the MyNode Settings page.
 
