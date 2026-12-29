@@ -1,6 +1,6 @@
 ---
 title: "My Device did not Upgrade Properly"
-description: "Recover a MyNode update that failed partway through, showing the wrong version or an upgrade failure message, by rerunning the update or reflashing the device."
+description: "Fix a MyNode upgrade that failed or stopped partway. Retry it from Settings or the command line, read the upgrade log, reinstall an app or re-flash."
 tags:
 - "upgrade failure"
 - "MyNode"
@@ -10,104 +10,77 @@ tags:
 
 # My Device did not Upgrade Properly
 
-If your device does not appear to have upgraded properly, there are several ways to attempt to resolve the issue. An upgrade issue may appear like the following:
+An upgrade can stop partway if a download fails or a server is unavailable. Some parts are then new and others are old. Running the upgrade again usually fixes it.
 
-- The MyNode version appears incorrect
-- There is a message indicating upgrade failure on the settings page
-- An app is failing after an upgrade
-- An app version is not upgraded after an upgrade
+Signs of an incomplete upgrade:
 
-## Background
-
-The upgrade process occurs in several stages:
-
-1. The updated files are downloaded from mynodebtc.com
-2. The updated files are extracted
-3. The upgrade scripts are executed
-    - Operating system packages are updated
-    - Each updated application is installed
-4. Reboot
-5. The updated docker images are installed
-
-To prevent failures from compounding, if anything does not succeed during step 1-3, it will jump to step 4 and reboot. This means it is possible for the new files to be in use, but not all applications were updated. This may appear as app version being out of date, but MyNode showing as the latest release. 
-
-This type of error can occur due to network errors, web servers being down, etc.. that can all happen during the upgrade.
-
-## Re-attempt the Upgrade
-
-The simplest action to take, which is likely help resolve the issue, is to re-attempt the upgrade. This can be done on the settings page under the "Developer" section heading.
+- The Settings page says **It appears a recent upgrade may not have fully completed** (Premium only).
+- MyNode still shows the old version.
+- An app stopped working, or kept its old version, after the upgrade.
 
 <center>
   <figure>
-    <img src="/images/troubleshooting/reinstall_latest_version.png" alt="Reinstall Latest Version Button">
+    <img src="/images/troubleshooting/upgrade-incomplete.png" style="width: 700px" alt="Version section of the MyNode Settings page with a Retry Upgrade button, Upgrade Logs and Change Log links, and the message It appears a recent upgrade may not have fully completed">
   </figure>
 </center>
 
-Click the "Install Latest Version" button and the device will reboot and attempt to re-run the upgrade process.
+After an upgrade, wait before you change anything. Docker apps, such as BTCPay Server and Mempool, continue installing after the reboot and can take an hour or more on a slower device.
 
-It may help to wait a period of time before re-trying if the issue was caused by a network or server issue.
+## Retry the Upgrade
 
-## Re-attempt the Upgrade via Linux Terminal
+<p class="mn-availability">Premium</p>
 
-If the error is preventing access to the web interface, try using the Linux Terminal to re-attempt the upgrade.
+1. Open the **Settings** page. The version section is at the top.
+2. Click **Retry Upgrade**. If you see **Upgrade** instead, click that.
+3. Wait for the upgrade to finish and the device to reboot.
 
-First, connect to the Linux Terminal using [this guide](/advanced/linux-terminal.html).
+If there's no retry button but something is still wrong, go to the **Developer** section and click **Install Latest Version**. This installs the current release again.
 
-Second, type in the following command and press enter. It will prompt you for your password. Enter it and press enter again.
+If it fails again, wait a few hours in case a server is down. With automatic updates turned on, MyNode also retries failed upgrades by itself.
 
-`sudo /usr/bin/mynode_upgrade.sh`
+## Retry from the Command Line
 
-The upgrade should re-run and fix any issues caused by the first failed upgrade.
+<p class="mn-availability">Community Edition and Premium</p>
 
-## Upgrade a Specific App
+Use this if the web page doesn't load, or on Community Edition.
 
-If a specific application is not working or did not appear to upgrade, another option it to attempt to re-install a specific app.
+1. Connect to your device [over SSH](/advanced/ssh).
+2. Run the upgrade, and stay connected until it finishes:
 
-This can be done on the application page by clicking the "Reinstall" button next to the application experiencing problems.
+   ```bash
+   sudo /usr/bin/mynode_upgrade.sh
+   ```
 
-<center>
-  <figure>
-    <img src="/images/troubleshooting/reinstall_app.png" alt="Reinstall App Button">
-  </figure>
-</center>
+3. Reboot:
 
-The device will attempt to reinstall the app and reboot.
+   ```bash
+   sudo mynode-reboot
+   ```
 
-##  Gather Logs
+If the last lines of the output say the post upgrade script failed, look further up for the first error.
 
-If the above steps have not helped, try gathering upgrade and/or application log data. These may be helpful to support.
+## Reinstall One App
 
-The two most helpful logs will be:
-- The log from the latest upgrade
-- The logs from any applciations experiencing issues
+If MyNode is up to date and only one app has a problem, reinstall that app. Click **Reinstall** on the **Manage Applications** page, which you can open from the Settings page. Your device reboots, and the app's data is normally kept. See [My App won't Start](/troubleshooting/app-wont-start).
 
-The latest upgrade log can be found on the settings page as show below.
+## Check the Upgrade Log
 
-<center>
-  <figure>
-    <img src="/images/troubleshooting/show_upgrade_log.png" alt="Show Upgrade Log Button">
-  </figure>
-</center>
+In the version section of the Settings page, click **Upgrade Logs**. Click **Show** to read a log, or **Download** to save it. **Latest Upgrade** is the most recent one.
 
-Logs from applications experiencing issues can be found on the status page by clicking the Show Log button. Here is example.
+- **Download or connection errors:** check your internet connection, then retry.
+- **Errors while updating Tor:** the Tor package can't be downloaded in some locations. Turn off **Upgrade Tor** on the Settings page, then retry.
+- **No space left on device:** the OS drive is full. See [My Device has SD Card Full Warning](/troubleshooting/sd-card-full-error).
 
-<center>
-  <figure>
-    <img src="/images/troubleshooting/show_app_log.png" alt="Show App Log Button">
-  </figure>
-</center>
+If you [contact support](https://mynodebtc.com/support), include the latest upgrade log.
 
-## Re-flash the SD card
+## Re-flash the Boot Drive
 
-The final thing to try is re-flashing the SD card, especially if more than one version has failed to update properly. This will clear any corrupt data and write a fresh MyNode operating system to the SD card. All critical data is saved on the external drive, so you will not lose your Bitcoin or Lightning data. Some applications may need to be re-installed.
+<p class="mn-availability">Community Edition and Premium</p>
 
-Detailed instructions available on the <a href="https://mynodebtc.com/download">download</a> page.
+If upgrades keep failing, write a fresh copy of the latest MyNode to your SD card or USB thumb drive. This also fixes a corrupted boot drive. Your Bitcoin, Lightning and app data stays on the data drive, but some apps may need to be reinstalled, and your password is reset to `bolt`.
 
-- Shutdown device using the button on the settings page
-- Remove SD Card from Device
-- Re-flash the SD Card
-- Insert SD card back into the device
-- Power device back on (may need to remove and re-connect power cable)
-- Your password will also be reset to "bolt"!
+See [Upgrading by Re-flashing](/device/upgrading-device#upgrading-by-re-flashing-your-sd-card-or-os-drive).
 
-Note: This process may cause your device to get a new IP address.
+## Next Steps
+
+[See all the ways to upgrade MyNode](/device/upgrading-device)

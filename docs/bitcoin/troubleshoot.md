@@ -1,6 +1,6 @@
 ---
 title: "Troubleshooting Bitcoin"
-description: "Fix Bitcoin problems on MyNode, from stalled syncs and service failures to corrupted chain data, using reboots, reinstalls, and blockchain reset options."
+description: "Fix Bitcoin problems on MyNode. Compare Reset Peers, Rebuild Chainstate, Full Reindex and Reset Blockchain, what each one does and how long it takes."
 tags:
 - "Bitcoin troubleshooting"
 - "MyNode"
@@ -10,46 +10,77 @@ tags:
 
 # Troubleshooting Bitcoin
 
-## Available options
-Bitcoin can run into various kinds of issues. Although MyNode aims to automatically detect these issues and fix them without user intervention, users might have to intervene. Based on the severity of the issues, there are many options available to fix common issues. Those solutions are listed below in increasing order of cost of convenience.
-- Reboot MyNode
-- Reinstall Bitcoin
-- Rescan blockchain
-- Reindex blockchain
-- Reset blockchain
-- Factory reset
+<p class="mn-availability">Community Edition and Premium</p>
 
-## Reboot MyNode
+Start with the page that matches your problem:
 
-MyNode can be rebooted from the settings page with the button under Device (as shown below). Rebooting mynode is the easiest way to fix common issues.
+- [My Device has a Bitcoin Error](/troubleshooting/bitcoin-error), if Bitcoin won't start
+- [Bitcoin is Syncing Slowly](/troubleshooting/bitcoin-sync-slow), if the sync is slow or stuck
 
-![device-settings](/images/bitcoin/device-settings.png)
+This page explains the repair options those pages refer to, and when to use each one.
 
-## Reinstall Bitcoin
+## Check Bitcoin's Status
 
-One can reinstall Bitcoin from the settings page with the dropdown tool under Advanced (as shown below). This maybe necessary when Bitcoin installation failed during an update.
+The Bitcoin tile on the home page shows its status:
 
-![advanced-settings](/images/bitcoin/advanced-settings.png)
+| Status | Meaning |
+|---|---|
+| **Running** | Bitcoin is synced and working |
+| **Syncing** | Bitcoin is catching up, and shows how many blocks remain |
+| **Reindexing...** or **Rebuilding chainstate...** | A repair is in progress. Let it finish |
+| **Waiting for info...** | Bitcoin is starting. Give it a few minutes |
+| **Stale chain** | Bitcoin rejected a block and can't sync past it. [Contact support](https://mynodebtc.com/support) before you reset anything |
+| **Inactive** | Bitcoin isn't running. See [My Device has a Bitcoin Error](/troubleshooting/bitcoin-error) |
 
-## Rescan blockchain
+## Compare the Repair Options
 
-This option is available on the settings page under Bitcoin (as shown below). It facilitates running `bitcoind` with the `-rescan` option. It scans the blockchain for missing transactions of the connected wallet.
+Reboot first, since that solves many problems on its own. If it doesn't help, pick the option that matches your problem, and leave **Reset Blockchain** for last.
 
-![bitcoin-settings](/images/bitcoin/bitcoin-settings.png)
+| Option | Use it when | Downloads the blockchain again? | Time |
+|---|---|---|---|
+| **Reset Peers** | Bitcoin can't find or keep peers | No | A few minutes |
+| **Rebuild Chainstate** | The log reports a damaged chainstate or coins database | No | Many hours |
+| **Full Reindex** | The log reports damaged or unreadable block files | Only damaged blocks | A day or more |
+| **Reset Blockchain** | The other options didn't help | Yes, all of it | Under a day to about a week |
 
-## Reindex blockchain
+They're all in the **Bitcoin** section of the Settings page. None of them delete your Bitcoin wallets.
 
-This option is available on the settings page under Bitcoin (as shown above). It facilitates running `bitcoind` with the `-reindex-chainstate` option. To use the full `reindex` option, one has to use the command-line.
+<center>
+  <figure>
+    <img src="/images/troubleshooting/bitcoin-repair-settings.png" style="width: 700px" alt="Bitcoin section of the MyNode Settings page with the Reset Peers, Reset Blockchain, Rebuild Chainstate and Full Reindex options and a button for each">
+  </figure>
+</center>
 
-Reindexing the blockchain becomes necessary when the blockchain data on HDD/SSD is corrupted, either due to disk failure or power cutoff. This is a time-consuming process and can take several hours.
+Before a long repair, make sure the drive is healthy. A failing drive will damage the data again. See [My Data Drive is Slow or Failing](/troubleshooting/drive-health).
 
-## Reset blockchain
+## Reset Peers
 
-This option is available on the settings page under Bitcoin (as shown above).
-Resetting the blockchain will delete the existing blockchain and will either download it from scratch or use the QuickSync data to get a head start. This is a time-consuming process and can take many days based on the hardware and network configuration.
+Deletes the list of nodes Bitcoin knows about and reboots your device. Bitcoin then finds new peers.
 
-## Factory reset
+## Rebuild Chainstate
 
-This option is available in the Advanced section of settings page. This should be the last resort when all the options listed available has been tried. One should backup their wallet seed and channels before doing so.
+The chainstate is Bitcoin's database of all unspent coins. This option rebuilds it from the blocks already on your drive.
 
-![advanced-settings](/images/bitcoin/advanced-settings.png)
+MyNode asks for your password, then restarts Bitcoin. Most of MyNode, including Lightning, is unavailable until it finishes. The home page shows the progress.
+
+## Full Reindex
+
+Reads every block file on the drive again, rebuilds Bitcoin's databases from them, and downloads any damaged blocks from peers. It also fixes a damaged chainstate, but takes longer than Rebuild Chainstate.
+
+It works the same way: MyNode asks for your password, and most features are unavailable until it finishes. The home page shows two stages, **Reading Block Files** and **Verifying Blocks**.
+
+## Reset Blockchain
+
+Deletes the blocks, chainstate and indexes, reboots, and starts the initial download from the beginning. Lightning and most apps are unavailable until the sync finishes.
+
+If you have another synced node, you can [copy its blockchain data](/bitcoin/using-existing-bitcoin-data) instead of downloading it all again.
+
+## If Bitcoin Broke After an Upgrade
+
+If Bitcoin stopped working right after a MyNode upgrade, the upgrade may not have finished. See [My Device did not Upgrade Properly](/troubleshooting/device-did-not-upgrade).
+
+If you chose a different version under **Custom Bitcoin Version** in the Bitcoin section, try switching back to the default.
+
+## Next Steps
+
+[Compare all reset, reinstall and format options](/device/reset-reinstall-format)

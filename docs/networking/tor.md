@@ -40,7 +40,7 @@ This setting is about your node's connections to other nodes. To reach your MyNo
 ### Which Should You Use?
 
 - **Most people:** use Tor only. Privacy is one of the main reasons to run your own node, and Tor protects it.
-- **Slow initial sync:** turn on clearnet for Bitcoin while it syncs, then switch back to Tor only. See [Bitcoin Sync is Slow](/troubleshooting/bitcoin-sync-slow).
+- **Slow initial sync:** turn on clearnet for Bitcoin while it syncs, then switch back to Tor only. See [Bitcoin is Syncing Slowly](/troubleshooting/bitcoin-sync-slow).
 - **Routing node:** turn on both clearnet and Tor for Lightning. Clearnet connections are more reliable, and many routing nodes prefer clearnet peers. See [Routing](/lightning/routing).
 - **Extra privacy for Bitcoin:** add I2P alongside Tor, so Bitcoin has more peers that don't see your IP address.
 

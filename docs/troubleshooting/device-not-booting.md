@@ -1,6 +1,6 @@
 ---
 title: "My Device is not Booting"
-description: "Work through power, cabling, storage, and reflashing checks when a MyNode device will not boot or the web interface never comes up after you power it on."
+description: "Fix a MyNode device that won't boot or whose web page won't load. Check the power, network, screen and data drive, then re-flash the SD card or USB boot drive."
 tags:
 - "boot failure"
 - "MyNode"
@@ -10,38 +10,69 @@ tags:
 
 # My Device is not Booting
 
-If your device does not appear to be booting, there can be several causes. Following these steps should help resolve the issue.
+If your MyNode's web page doesn't load, the device may not be starting, or it may be running but unreachable. These steps help you tell which.
 
-## Step 1 - Reboot
+If the web page does load but shows an error, the device is booting. Go to the page for that message instead:
 
-In rare cases, software bugs may prevent the user interface from loading, making it appear like the the device has not started or shut off. First, verify the lights of the device are on. If not, the power adapter may be bad or may have come loose or the device may have died. Either way, disconnect the power cable and reconnect it to the device. If the lights do not appear on the device or Ethernet cable within 60 seconds, there is likely a hardware failure with the power cable or device.
+| Message | See |
+|---|---|
+| **Starting...** with a Bitcoin error | [My Device has a Bitcoin Error](/troubleshooting/bitcoin-error) |
+| **Looking for Drive** | [My Device cannot Find the Drive](/troubleshooting/drive-not-found) |
+| **Drive Error** | [My Device has a Drive Error](/troubleshooting/drive-readonly-error) |
+| **OS Drive Error** | [My Device has an SD Card Error](/troubleshooting/sd-card-readonly-error) |
 
-For more information on diagnosing Raspberry Pi 4 LEDs, visit this link.
+**Repairing Drive** isn't an error. MyNode is checking the data drive, which can take several hours. Don't unplug it.
 
-[LED Codes](https://elinux.org/R-Pi_Troubleshooting#Normal_LED_status)
+## Step 1: Check the Power
 
-## Step 2 - Find the IP Address
+1. Look for lights on the device and on its Ethernet port.
+2. If there are none, check that the power cable is firmly connected at both ends, and try a different outlet.
+3. If the device is on but unresponsive, unplug it, wait 10 seconds, and plug it back in. Only do this if you can't shut it down normally, since cutting the power can damage data.
 
-If the device lights come on, try connecting to the device via the web UI again via mynode.local as well as the IP address. How to find the [device IP address](/advanced/find-device-ip.html).
+If there are still no lights after a minute, the power supply or the device has probably failed. On a Raspberry Pi, use a power supply made for your model, since a phone charger often isn't strong enough.
 
-If those tools cannot find an IP address, then the device may not be booting properly or not connecting to the network.
+## Step 2: Find it on Your Network
 
-## Step 3 - Connect Keyboard and Monitor (optional)
+Give the device 10 minutes to start. Then:
 
-Another option to help diagnose some issues, is to connect a keyboard and monitor to the device. After connecting the additional hardware, reboot the device and watch the monitor. It may show error messages that indicate the operating system cannot start, which can mean SD card failure, corruption, or operating system upgrade failures. If error messages appear, go to step 4 and try re-flashing the SD card.
+1. Open `http://mynode.local` in a browser on the same network.
+2. If that doesn't work, find the device's IP address and open that instead. Your router may have given it a new one. See [Find your Device's IP Address](/advanced/find-device-ip).
+3. If you can't find it, use an Ethernet cable instead of Wi-Fi, and try a different cable and router port.
 
-If a login prompt appears, try logging in with the username admin and your MyNode password. After logging in, you should see an IP address in the banner to use to connect to the user interface. If no IP address appears or the interface still cannot connect, you likely have a network issue preventing access. Going to step 4 may help resolve the issue, but it is more likely a different issue related to networking or failed hardware.
+If the device has an IP address but the web page doesn't load, try [connecting over SSH](/advanced/ssh). If that works, the device is booting, and an interrupted upgrade is one possible cause. See [My Device did not Upgrade Properly](/troubleshooting/device-did-not-upgrade).
 
-## Step 4 - Reflash SD Card
+## Step 3: Connect a Monitor and Keyboard
 
-If the device has lights, proving it has power, the next thing to try is to re-flash the SD card. Some failed operating system updates, power outages, or SD card corruption can prevent the device from booting and be resolved by loading a fresh copy of the software. The MyNode software was designed to limit the impact of this as much as possible. Nearly all ciritical data is stored on the external drive, so re-flashing the SD card will have limited side effects.
+A screen shows you where the startup stops. Connect a monitor and keyboard, then restart the device.
 
-Download link and basic instructions for re-flashing are available on the MyNode [download page](https://mynodebtc.com/download). A full guide on how to re-flash an SD card is also available [here](/advanced/flash-os-drive).
+- **Nothing on the screen:** check the power supply and boot drive. On a mini PC, check in the BIOS that it's set to start from the MyNode USB drive.
+- **Error messages, or it stops partway:** the boot drive may be corrupted. Continue to Step 4.
+- **A login prompt:** the device is booting. Log in as `admin` with your MyNode password, and run `hostname -I` to see its IP address. If nothing is shown, it isn't connected to your network.
 
-## Step 5 - Replace hardware
+## Step 4: Unplug the Data Drive
 
-If all other steps have failed or the device does not light up, hardware failure may be to blame. Replacing the following parts may help.
+A failing data drive, or one that draws too much power, can stop a device from starting. Shut the device down or disconnect its power, unplug the data drive if it's external, and start it again.
 
-- Power Supply (if not powering up)
-- SD Card (if not booting properly, but powering up)
-- Raspberry Pi / Other Device (if not booting properly or not powering up)
+If MyNode now loads and says **Looking for Drive**, the problem is the drive, its cable or its power. See [My Device cannot Find the Drive](/troubleshooting/drive-not-found).
+
+## Step 5: Re-flash the Boot Drive
+
+If the device has power but won't start, write a fresh copy of MyNode to the boot drive. That's the SD card on a Raspberry Pi, or the USB thumb drive on a mini PC. SD cards and thumb drives wear out, so use a new one if you have it.
+
+The blockchain, your Lightning node and your app data are on the data drive, so they aren't erased. Be careful to flash the boot drive and not the data drive.
+
+See [Upgrading by Re-flashing](/device/upgrading-device#upgrading-by-re-flashing-your-sd-card-or-os-drive). Afterwards, log in with the default password, `bolt`, and set a new one.
+
+## Step 6: Replace the Hardware
+
+If it still doesn't boot, replace one part at a time:
+
+1. **The power supply**, if there are no lights or the device turns off by itself.
+2. **The SD card or USB thumb drive**, if it has power but doesn't start.
+3. **The device**, if neither helps.
+
+You can move your data drive to a new device and keep your data. See [Backing Up and Moving Your Node](/device/backup-and-migrate).
+
+## Next Steps
+
+[Choose replacement hardware](/device/choosing-hardware)

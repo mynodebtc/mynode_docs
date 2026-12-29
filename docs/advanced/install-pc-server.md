@@ -109,7 +109,7 @@ MyNode then shows a few setup screens:
 - **Choose Network:** pick Clearnet for a faster sync, or Tor for more privacy. You can change this later. See [Bitcoin and Lightning Networks](/networking/tor).
 - **Product Key:** enter your product key, or choose Community Edition.
 
-Bitcoin then starts syncing the blockchain. This can take a day or more, depending on your mini PC and internet connection.
+Bitcoin then starts syncing the blockchain. This can finish in under a day, depending on your mini PC and internet connection.
 
 ## After Setup
 

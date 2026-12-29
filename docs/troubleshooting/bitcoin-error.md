@@ -1,6 +1,6 @@
 ---
 title: "My Device has a Bitcoin Error"
-description: "Fix the Bitcoin has experienced an error message on MyNode by reading the Bitcoin log, then clearing corrupted chain data or reinstalling the Bitcoin service."
+description: "Fix the message Bitcoin has experienced an error on MyNode. Read the Bitcoin log, match the error to the right repair, and check the drive, power and memory."
 tags:
 - "Bitcoin error"
 - "MyNode"
@@ -10,26 +10,56 @@ tags:
 
 # My Device has a Bitcoin Error
 
-If your device gets into a state indicating "Bitcoin has experienced an error. Please check the logs." it means Bitcoin is not able to start and so the device limits other services from starting until the Bitcoin error is resolved.
+If Bitcoin can't start, MyNode stays on the **Starting...** screen and shows this message:
 
-## Check the Bitcoin Log
+<center>
+  <figure>
+    <img src="/images/troubleshooting/bitcoin-error-screen.png" style="width: 500px" alt="MyNode Starting screen with the red message Bitcoin has experienced an error. Please check the Bitcoin log on the status page">
+  </figure>
+</center>
 
-The first step is to track down the Bitcoin log on the status page and check it for errors. Click on the "status" link at the bottom of the page. Then click "Show Log" under the Bitcoin Status heading. This will open and display the recent lines of the Bitcoin log with the latest information at the top.
+Lightning and most apps wait until Bitcoin is running again. The cause is usually damaged blockchain data after a power cut, or a drive problem.
 
-Typical errors are corruption in the blockchain data. If you see errors similar to "failure to open database" or mentioning "corrupt" data, the blockchain data is likely bad. This can happen due to several reasons - the drive could be going bad or it could be from a power outage.
+## Step 1: Reboot
 
-## Step 1
+Reboot your device from the Settings page, and give it at least 15 minutes. Bitcoin can take a while to start after an unclean shutdown, and a reboot is sometimes all it needs.
 
-First, just try rebooting the device and see if the error comes back. The error could be minor and the device might work fine after rebooting and remounting the drive and data.
+## Step 2: Read the Bitcoin Log
 
-## Step 2
+1. Open the **Status** page from the link at the bottom of any MyNode page.
+2. Under **Service Status**, click the **Bitcoin** card to show its log. The newest lines are at the top.
+3. Look for lines that mention an error, corruption or a failure to read or open something.
 
-Investigate the issue further - if the error is related to network settings, UPnP settings, tor failure, etc... the suggestions below may not help and it would need to be investigated further.
+Check the **Health** section on the same page too. Fix any Data Drive, Power or Memory problem it shows before you repair Bitcoin, or the damage is likely to come back.
 
-## Step 3 - Data Corruption
+## Step 3: Match the Error to a Fix
 
-If the error does appear to be related to corruption (most Bitcoin errors are), the next step is to "Reset Blockchain" which will delete the blockchain data and re-sync it. This may take several days. Any of the corrupt data will be replaced with freshly downloaded data.
+| The log mentions | What to try |
+|---|---|
+| A corrupted or damaged chainstate or coins database | [Rebuild Chainstate](/bitcoin/troubleshoot#rebuild-chainstate) |
+| A block that can't be read from disk, an I/O error or damaged block files | Check the drive, then run a [Full Reindex](/bitcoin/troubleshoot#full-reindex) |
+| No space left on the device | [Free up space](/troubleshooting/drive-full) |
+| A read-only file system | [Fix the drive error](/troubleshooting/drive-readonly-error) |
+| An unknown or invalid setting | Undo your changes to the [Bitcoin config](/advanced/customize-config) |
 
-## Step 4 - Data Corruption
+If you aren't sure what an error means, [contact support](https://mynodebtc.com/support) or ask the community, and include the relevant lines from the log.
 
-Finally, the last option is to try a new drive or other hardware. If you have a hard drive, you may want to upgrade to an SSD to reduce load and sync faster. If you had been getting Undervoltage or Throttling errors, a new power supply or new device may also help.
+## Step 4: Check the Hardware
+
+If the error comes back after a repair, the hardware is the likely cause:
+
+- **Drive:** test it, and replace it if it's failing. See [My Data Drive is Slow or Failing](/troubleshooting/drive-health).
+- **Power:** a weak power supply can corrupt data. See [My Device has a Voltage Error](/troubleshooting/voltage-error).
+- **Memory:** bad RAM can also damage the blockchain. If your Settings page has **Memory Test** in the Advanced section, run it. The device reboots, and each pass can take over an hour.
+
+## Step 5: Reset the Blockchain
+
+If nothing else works, [Reset Blockchain](/bitcoin/troubleshoot#reset-blockchain) deletes the blockchain and downloads it again. This can take about a week on an older device, so try the repairs above first. Your Bitcoin wallets are kept.
+
+## Bitcoin Shows "Stale chain"
+
+This is a different problem. It means Bitcoin rejected a block that other nodes accepted, and won't sync past it. Rebuilding the chainstate doesn't fix it. [Contact support](https://mynodebtc.com/support) before you reset the blockchain.
+
+## Next Steps
+
+[Compare the Bitcoin repair options](/bitcoin/troubleshoot)
