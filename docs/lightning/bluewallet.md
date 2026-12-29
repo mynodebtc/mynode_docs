@@ -12,6 +12,10 @@ tags:
 
 <p class="mn-availability">Community Edition and Premium</p>
 
+::: warning
+LND Hub is no longer recommended. Its developers have archived the project, so it doesn't get updates or fixes anymore. For a mobile wallet that uses your node, use [Zeus](/lightning/zeus) instead.
+:::
+
 [LND Hub](https://github.com/BlueWallet/LndHub) is a wallet server from the makers of [BlueWallet](https://bluewallet.io). Running it on your MyNode lets BlueWallet create Lightning wallets that use your own node's channels and funds.
 
 Each LND Hub wallet is an account on your node, a bit like [LNbits](/lightning/lnbits). You can create wallets for yourself or for family members.
@@ -27,11 +31,11 @@ LND Hub wallets share your node's Lightning channels and funds. Each wallet's ba
 
 <center>
   <figure>
-    <img src="/images/lightning/lndhub-app.png" style="width: 600px" alt="LND Hub app page on MyNode showing it running, with Open, Restart and Disable buttons and the installed version">
+    <img src="/images/lightning/lndhub-app.png" style="width: 600px" alt="LND Hub app page on MyNode showing it running, with Restart, Lightning Page and Disable buttons and the installed version">
   </figure>
 </center>
 
-LND Hub uses port 3000, or 3001 for HTTPS. Clicking **Open** shows LND Hub's status page, but you don't need it to use BlueWallet.
+LND Hub runs in the background and has no web page of its own to open. To check that it's running, look for the green dot on its home page tile, or click **Info** on the tile to open the page above. BlueWallet connects to it on port 3000, or 3001 for HTTPS.
 
 ## Connect BlueWallet
 
