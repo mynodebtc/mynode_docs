@@ -1,70 +1,101 @@
 ---
-title: "Tor Setup"
-description: "Set up Tor access to MyNode with Orbot on Android, Tor Browser on desktop, or a Linux proxy, then find the onion address for each app and service on your node."
+title: "Setting Up Tor Remote Access"
+description: "Reach your MyNode from anywhere over Tor: turn on Tor Remote Access, find each service's onion address, and set up Tor Browser, Orbot or a Tor proxy on your phone or computer."
 tags:
 - "Tor"
 - "remote access"
+- "onion address"
 - "MyNode"
 - "privacy"
 ---
 
-# Tor Setup
+# Setting Up Tor Remote Access
 
-## Using Tor with your MyNode
+<p class="mn-availability">Premium</p>
 
-#### Premium Feature
+MyNode publishes its web interface, apps, wallet servers and SSH as Tor onion services. With Tor on your phone or computer, you can reach your node from anywhere using those onion addresses. You don't need to open any ports on your router, and your node's IP address stays hidden.
 
-Tor is a technology that allows devices to communicate securely and privately via the Internet. This technology can be incredibly useful to Bitcoin and Lightning by securing connections between the devices you use everyday and your MyNode.
+Tor is slower than your home network. For a faster connection, see [Tailscale](/networking/tailscale), which compares all three, or the [VPN](/vpn/setup).
 
-By enabling Tor, you can use apps, like Electrum, on your phone or laptop no matter where you are and still rely on the trust your MyNode provides.
+::: tip
+This page is about reaching your node from outside your home. Whether Bitcoin and Lightning use Tor for their own connections to other nodes is a separate setting, covered in [Bitcoin and Lightning Networks](/networking/tor).
+:::
 
-For more information on Tor, visit their [website](https://www.torproject.org/).
+## Step 1: Turn On Tor Remote Access
 
-## Tor Browser Setup
-
-On any operating system, if you want to access the MyNode Web User Interface via Tor, go to [torproject.org](https://www.torproject.org/) and download and install the Tor Browser application.
-
-Once installed, you can access the MyNode UI via the link shown on the Tor page.
-
-## Tor Setup on Android
-
-On your Android device, download Orbot and enable it by Clicking the Start button. This will create a Tor connection from your phone.
+Tor Remote Access is on by default. To check it, click **Tor Services** on the Tor tile in the Remote Access section of the home page.
 
 <center>
   <figure>
-    <img src="/images/remote-access-tor/setup-tor-access-1.png" alt="Orbot on Android reporting Tor bootstrapped 100 percent with VPN Mode on and a Full Device VPN entry under Tor-Enabled Apps" class="app_screenshot">
+    <img src="/images/remote-access-tor/tor-remote-access.png" style="width: 600px" alt="Tor Remote Access card on the MyNode Tor page, marked Enabled, with its switch turned on and text saying the apps, web interface and SSH are published as Tor hidden services">
   </figure>
 </center>
 
-Some apps require "VPN Mode" to access Tor. Tap the settings button next to "Full Device VPN" and select the apps - each app's guide will describe if VPN Mode is required.
+If it shows **Disabled**, turn on the switch and click **Save**. The same switch is in the Tor section of the Settings page.
 
-## Tor Setup using Tor Browser (Windows, Linux, Mac)
+Turning it off stops publishing your services over Tor, but Tor keeps running for Bitcoin and Lightning. Your onion addresses are kept, so they are the same when you turn it back on.
 
-On your PC or laptop, install <a href="https://www.torproject.org/download/" target="_blank">Tor Browser</a>.
+## Step 2: Find Your Onion Addresses
 
-Once installed, you can use it to browse to the onion URLs found via the Tor page on your MyNode device. Many services are available via a web interface, like RTL, Thunderhub, BTC Pay Server, etc...
-
-However, other services require the Tor network, but not the Tor browser. For example, wallets connecting to Electrum Server use the network, but cannot be interacted with via the browser. In these cases, you can use the proxy being run behind the tor browser by setting the app's proxy to port 9150.
-
-## Tor Setup on Linux
-
-On your Linux PC, install Tor so you have a proxy running.
-
-```
-sudo apt-get install tor
-```
-
-Your Linux PC is now running a Tor proxy and ready to connect to Tor services provided by MyNode!
-
-
-## Find Onion URL for Service
-
-To find the proper Onion URL for a service, open the Tor information page on your MyNode device.
+The **Tor Onion Addresses** table on the same page lists every service you can reach over Tor, with its port. Click **Show Onion URLs** to see the addresses.
 
 <center>
   <figure>
-    <img src="/images/remote-access-tor/setup-tor-access-2.png" alt="MyNode Tor page showing Bitcoin and Lightning as Tor Enabled, the Tor Remote Access switch, and a table of services with their onion addresses and ports" style="width: 300px">
+    <img src="/images/remote-access-tor/tor-onion-addresses.png" style="width: 600px" alt="Tor Onion Addresses table on MyNode with the addresses hidden, listing services such as MyNode Web, Ride the Lightning, Electrum Server, SSH and the LND APIs with their ports, Link and QR columns, and a Show Onion URLs button">
   </figure>
 </center>
 
-If you click "Show Onion URLs" you will see URLs for each service. Your device is now ready to use with various applications via Tor!
+- **Link** opens a web app at its onion address. Use it from Tor Browser.
+- **QR** shows the address as a QR code, to scan with your phone.
+- Only installed apps are listed.
+
+Anyone with one of these addresses can reach that service, so keep them private. Some services, like the Electrum Server, have no login of their own.
+
+Onion links use `http://`. That's fine: Tor already encrypts the connection end to end.
+
+## Step 3: Get Tor on Your Device
+
+| Device | What to install | Use it for |
+|---|---|---|
+| **Windows, Mac or Linux** | [Tor Browser](https://www.torproject.org/download/) | The web interface and web apps. While it's open, other apps can use its Tor proxy at `127.0.0.1:9150`. |
+| **Linux** | The `tor` package | A Tor proxy at `127.0.0.1:9050` for wallets and SSH, without a browser. |
+| **Android** | [Orbot](https://orbot.app/) | Tor for any app. Turn on VPN mode, and choose which apps go through Tor. |
+| **iPhone or iPad** | [Onion Browser](https://onionbrowser.com/) or [Orbot](https://orbot.app/) | Onion Browser for web apps. Orbot for other apps. |
+
+Some wallets have Tor built in and don't need any of these, including [Zeus](/tor/zeus) and [Sparrow](/wallets/sparrow#over-tor).
+
+To install the Tor proxy on Debian or Ubuntu:
+
+```bash
+sudo apt install tor
+```
+
+## Step 4: Connect
+
+| To use | Use this service | Guide |
+|---|---|---|
+| The MyNode web interface | MyNode Web | [Web Interface via Tor](/tor/web-gui) |
+| Electrum and other Electrum wallets | Electrum Server, port 50002 | [Electrum Server via Tor](/tor/electrum) |
+| Sparrow | Electrum Server, port 50002 | [Sparrow over Tor](/wallets/sparrow#over-tor) |
+| Zeus and other Lightning wallets | LND API (REST) or LND API (gRPC) | [Zeus via Tor](/tor/zeus) |
+| RTL, Thunderhub, LNbits and other web apps | The app's row | Open its **Link** in Tor Browser |
+| SSH | SSH, port 22022 | [SSH over Tor](#ssh-over-tor) |
+
+For Lightning wallets, it's easier to use the **Pair Wallet** page, which puts the onion address and credentials into one QR code. See [Pairing Wallets](/lightning/pairing-wallets).
+
+## SSH over Tor
+
+Your node's SSH service is published on port 22022 of its SSH onion address. With a Tor proxy running on your computer (the `tor` service, or Tor Browser open), connect with:
+
+```bash
+ssh -p 22022 -o ProxyCommand="nc -X 5 -x 127.0.0.1:9050 %h %p" admin@YOUR_SSH_ONION_ADDRESS.onion
+```
+
+Use port `9150` in that command if you're using Tor Browser's proxy. On Linux, `torsocks ssh -p 22022 admin@YOUR_SSH_ONION_ADDRESS.onion` also works. See [Accessing the Linux Terminal](/advanced/linux-terminal) for what to do once you're in.
+
+## If It Won't Connect
+
+- **Give it time.** The first connection to an onion address can take 30 seconds or more.
+- **Check that Tor is running on your device.** In Orbot, check that it's connected and that VPN mode includes your app. On a computer, check that Tor Browser is open or the `tor` service is running.
+- **Check the port.** Use the port shown on the Tor page, such as 22022 for SSH or 50002 for the Electrum Server.
+- **Check the Tor app on your node.** Its status on the home page should be green. If it isn't, see [My App won't Start](/troubleshooting/app-wont-start).

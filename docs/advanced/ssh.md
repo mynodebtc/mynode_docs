@@ -1,8 +1,9 @@
 ---
 title: "Using SSH Key Authentication"
-description: "Set up SSH key authentication on MyNode so only computers holding your private key can log in, a stronger alternative to password-based remote shell access."
+description: "Log in to your MyNode over SSH with a key instead of a password: create an ed25519 key on Windows, Mac or Linux, copy it to your node, and optionally turn off password logins."
 tags:
 - "SSH"
+- "SSH keys"
 - "key authentication"
 - "MyNode"
 - "security"
@@ -10,176 +11,97 @@ tags:
 
 # Using SSH Key Authentication
 
-## Connecting to MyNode with SSH Key Authentication
+With an SSH key, your computer proves who you are with a key file instead of your MyNode password. It's more secure, and you don't have to type your password every time.
 
-You can increase security to your device by limiting SSH access to the MyNode device to only the computer(s) holding a special key.
-Setup Key Based Authentication
+This guide assumes you can already connect with a password. If not, start with [Accessing the Linux Terminal](/advanced/linux-terminal).
 
-On your PC, open a terminal window.
+## Step 1: Create a Key on Your Computer
 
-1. SSH into your MyNode with username 'admin' at(@) its network IP, example:
+Skip this step if you already have a key in the `.ssh` folder in your home folder, such as `id_ed25519.pub`.
 
-```sh
-ssh admin@192.168.1.123
+Open **PowerShell** on Windows or **Terminal** on Mac or Linux, and run:
+
+```bash
+ssh-keygen -t ed25519
 ```
 
-Response from the computer:
+Press Enter to save it in the default place. When it asks for a passphrase, enter one. The passphrase protects the key if someone copies it off your computer.
 
-```sh
-The authenticity of host '192.168.1.123 (192.168.1.123)' can't be established. ECDSA key fingerprint is SHA256:A5qAKCyxD1E0ApKdqUzU6rR5HMwRPHRO. Are you sure you want to continue connecting (yes/no)?
+This creates two files in your `.ssh` folder:
+
+- `id_ed25519`, your private key. Never share it or copy it to another computer you don't trust.
+- `id_ed25519.pub`, your public key. This is the one you copy to your node.
+
+## Step 2: Copy Your Public Key to Your Node
+
+On Mac or Linux:
+
+```bash
+ssh-copy-id admin@mynode.local
 ```
 
-2. Agree by typing yes
+On Windows, in PowerShell:
 
-3. Enter your MyNode password when asked. This is the password you set when you first logged in to the web interface.
-
-```sh
-                 _   _           _
- _ __ ___  _   _| \ | | ___   __| | ___
-| '_ ` _ \| | | |  \| |/ _ \ / _` |/ _ \
-| | | | | | |_| | |\  | (_) | (_| |  __/
-|_| |_| |_|\__, |_| \_|\___/ \__,_|\___|
-           |___/
-
-Welcome to MyNode!
-Linux MyNode 4.19.75-v7l+ #1270 SMP Tue Sep 24 18:51:41 BST 2019 armv7l GNU/Linux
-
-System load:   1.46 1.56 1.21   Up time:       21 min
-Memory usage:  6 % of 3955MB    IP:            192.168.1.123
-Usage of /:    17% of 29G       storage/:      13% of 1.8T
-
-
-=======================================================
-===            Visit the MyNode Web GUI
-===               http://mynode.local/
-===                        OR
-===              http://192.168.1.123/
-=======================================================
-
-Last login: Thu Oct 10 19:28:45 2019 from 192.168.99.99
+```bash
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh admin@mynode.local "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
 ```
 
-You're now logged on onto the device using SSH and by default you should be in Your home folder (home folder symbol = '~').
-Example:
+Use your node's IP address instead of `mynode.local` if that doesn't work. Enter your MyNode password when it asks. This is the last time you'll need it for SSH from this computer.
 
-```sh
-admin@MyNode:~ $
+## Step 3: Test It
+
+```bash
+ssh admin@mynode.local
 ```
 
-4. Now type the following, creating a folder called '.ssh'
+It should log you in without your MyNode password. If you set a passphrase on your key, it asks for that instead. Mac, Windows and most Linux desktops can remember the passphrase for you.
 
-```sh
-admin@MyNode:~ $ mkdir .ssh
+Repeat steps 1 to 3 on each computer you want to log in from.
+
+## Step 4 (Optional): Turn Off Password Logins
+
+Once your key works, you can stop SSH from accepting passwords at all, so a stolen password can't be used to log in over SSH.
+
+::: warning
+- **The Terminal app stops working.** It logs in over SSH with your password, so you'll only have SSH with your key.
+- **Don't lose your key.** If you lose it, the only way to get password logins back is to [re-flash your boot drive](/device/reset-reinstall-format). Your data drive is not affected.
+- **Stay logged in while you test.** Keep your current SSH session open until you've confirmed a new one works.
+:::
+
+While logged in with your key, create a settings file:
+
+```bash
+echo "PasswordAuthentication no" | sudo tee /etc/ssh/sshd_config.d/no-passwords.conf
+sudo systemctl reload ssh
 ```
 
-5. Go into the folder called '.ssh'
+Check that it took effect. It should print `passwordauthentication no`:
 
-```sh
-admin@MyNode:~ $ cd .ssh
+```bash
+sudo sshd -T | grep -i passwordauthentication
 ```
 
-6. Open a new file called 'authorized_keys' using a text editor called 'nano'
+If it prints `passwordauthentication yes`, your node isn't reading that folder. Delete the file with the commands below, and leave password logins on.
 
-```sh
-admin@MyNode:~/.ssh $ sudo nano authorized_keys
+Then open a new terminal window and connect again to confirm your key still works.
+
+To turn password logins back on, delete the file and reload SSH:
+
+```bash
+sudo rm /etc/ssh/sshd_config.d/no-passwords.conf
+sudo systemctl reload ssh
 ```
 
-7. Leave this terminal window as-is (text editor is open and the screen is empty).
+Your MyNode password still works for the web interface either way.
 
-8. On the PC open a SECOND terminal window (CMD)
+## "Remote Host Identification Has Changed"
 
-9. Goto your home folder, example: C:\Users\ME>
+If SSH shows this warning, your node's SSH host key has changed. That happens after you re-flash the boot drive, or after you click **Regenerate** next to **SSH Keys** on the Settings page. (That button regenerates the node's own keys, not your login key.)
 
-10. Generate new private and public keys on the client (in this case the PC) using 'ssh-keygen'
+If you know why it changed, remove the old entry on your computer and connect again:
 
-```sh
-C:\Users\ME>ssh-keygen
-
-Generating public/private rsa key pair.
-Enter file in which to save the key (C:\Users\ME/.ssh/id_rsa): id_rsa
-Enter passphrase (empty for no passphrase): Dont enter any passphrase here
-Enter same passphrase again: Again, dont enter any passphrase here
-Your identification has been saved in id_rsa.
-Your public key has been saved in id_rsa.pub.
-The key fingerprint is:
-SHA256:A5qAKCyxD1E0ApKdqUzU6rR5HMwRPHROasdf ME@PC-name
-The key's randomart image is:
-+---[RSA 2048]----+
-|                .|
-|             . 3 |
-|            3 =  |
-|           3 =   |
-|        S . o .  |
-|         bhT0yw` |
-|        .bhT0yw`o|
-|         .bhT0yw`|
-|          bhT0yw`|
-+----[SHA256]-----+
+```bash
+ssh-keygen -R mynode.local
 ```
 
-11. Goto the directory '.ssh' created in your home folder
-
-```sh
-C:\Users\ME>cd .ssh
-```
-
-12. Look into the public key file by showing the information it's holding using 'type':
-
-```sh
-C:\Users\ME\.ssh>type id_rsa.pub
-
-ssh-rsa LjH~pJep_{FTU9-T*DEvwLjH~pJep_{F.i)"t8bb$_vkXYge)m<i-PbskEiD8jD8pQheyCE6q'TU9-T*DEvwLjH~pJep_{F.i)"t8bb$_vkXYge)m<i-+1rzXelrHziIW6Ohem5V1ZKmf+q'TU9-T*DEvwLjH~pJep_{F.i)"t8bb$_vkXYge)m<i-PbskEiD8jD8pQheyCE6q'TU9-T*DEvwLjH~pJep_{F.i)"t8bb$_vkXYge)m<i-+q'TU9-T*DEvwLjH~pJep_{F.i)"t8bb$_vkXYge)m<i-PbskEiD8jD8pQheyCE6Gjq'TU9-T*DEvwLjH~pJep_{F.i)"t8bb$_vkXYge)m<i-PbskEiD8jD8pQ ME@PC-name
-```
-
-13. Select and copy/paste all text (everything in between and including 'ssh-rsa .... ME@PC-name' in the id_rsa.pub file on the PC from the SECOND terminal window (current) into the open authorized_keys file on the device in the FIRST terminal window (the one you left as-is) You can do this by left-click and drag the mouse over all the text, and when all is selected press key combination CTRL-C. To paste in the FIRST terminal window (the empty file), right-click the mouse.
-
-14. When the publickey information is pasted into the other terminal screen, close the editor by using the keys:
-
-```sh
-[CTRL-X]
-	Save modified buffer?  (Answering "No" will DISCARD changes.)
-[Y]
-	File Name to Write: authorized_keys
-[ENTER]
-```
-
-15. Show the content of the newly created authorized_keys file on the device:
-
-```sh
-cat authorized_keys
-
-ssh-rsa LjH~pJep_{FTU9-T*DEvwLjH~pJep_{F.i)"t8bb$_vkXYge)m<i-PbskEiD8jD8pQheyCE6q'TU9-T*DEvwLjH~pJep_{F.i)"t8bb$_vkXYge)m<i-+1rzXelrHziIW6Ohem5V1ZKmf+q'TU9-T*DEvwLjH~pJep_{F.i)"t8bb$_vkXYge)m<i-PbskEiD8jD8pQheyCE6q'TU9-T*DEvwLjH~pJep_{F.i)"t8bb$_vkXYge)m<i-+q'TU9-T*DEvwLjH~pJep_{F.i)"t8bb$_vkXYge)m<i-PbskEiD8jD8pQheyCE6Gjq'TU9-T*DEvwLjH~pJep_{F.i)"t8bb$_vkXYge)m<i-PbskEiD8jD8pQ ME@PC-name
-```
-
-16. Now open another file to make sure that the sudo password is not asked for at logon, so you can only logon if you are using a PC holding the correct private key:
-
-```sh
-sudo nano /etc/ssh/sshd_config
-[sudo] password for admin:
-```
-
-17. Make sure that for the following text in the file there is no '#' in front of the text and they all finish with the word 'no':
-
-```sh
-ChallengeResponseAuthentication no
-PasswordAuthentication no
-UsePAM no
-```
-
-18. Close the editor by using the keys:
-
-```sh
-[CTRL-X]
-	Save modified buffer?  (Answering "No" will DISCARD changes.)
-[Y]
-	File Name to Write: /etc/ssh/sshd_config
-[ENTER]
-```
-
-19. Restart the ssh service:
-
-```sh
-sudo service ssh reload
-```
-
-You are now able to log into your device using 'ssh admin@192.168.1.123' from a terminal window, and you'll find that you will be able to login directly without entering a password. Your device is now only accessible using ssh from this PC, or another device holding the same exact private key (id_rsa) information.
+Use your node's IP address in that command if that's how you connect. If you don't know why it changed, don't connect until you've checked you're on your own network and reaching your own node.

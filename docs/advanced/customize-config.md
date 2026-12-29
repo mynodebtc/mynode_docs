@@ -53,6 +53,8 @@ To do this, open the Lightning page in the MyNode UI and click "view / edit" nex
 
 In most cases, use **Additional LND Config**: anything you enter there is added to the bottom of the config MyNode generates. Enter your password and click Save. Saving will reboot the device.
 
+MyNode adds your settings under an `[Application Options]` header. For a setting that belongs in another section of lnd.conf, put that section's header on the line above it, such as `[Bitcoin]` or `[Watchtower]`.
+
 <center>
   <figure>
     <img src="/images/advanced/custom_lightning_config2.png" alt="Additional LND Config section with a text area, a password field, and the Save button highlighted">
@@ -68,3 +70,9 @@ The **Override LND Config** section below it replaces the entire lnd.conf with y
 </center>
 
 Once the config has been saved or reset, the new settings will be applied to your lnd.conf file, even between reboots and upgrades!
+
+## If Bitcoin or LND Won't Start After a Change
+
+A typo or an unsupported setting can stop Bitcoin or LND from starting. To find the problem, open the Status page, and click **Log** next to Bitcoin or LND. The error usually names the setting it didn't like.
+
+To fix it, open the config page again and correct or remove the setting, or click **Reset Config** to go back to the default. See [My App won't Start](/troubleshooting/app-wont-start) for more help.

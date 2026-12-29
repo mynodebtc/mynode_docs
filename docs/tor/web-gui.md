@@ -1,8 +1,9 @@
 ---
 title: "Web Interface via Tor"
-description: "Open the MyNode web interface from anywhere using its Tor onion address and Tor Browser, giving you remote administration without opening ports on your router."
+description: "Open the MyNode web interface and web apps like RTL and Thunderhub from anywhere with Tor Browser, using your node's onion address, without opening ports on your router."
 tags:
 - "Tor"
+- "Tor Browser"
 - "web interface"
 - "remote access"
 - "MyNode"
@@ -10,32 +11,40 @@ tags:
 
 # Web Interface via Tor
 
-## Accessing the Web User Interface
+<p class="mn-availability">Premium</p>
 
-#### Premium Feature
+You can open your MyNode web interface from anywhere using Tor Browser and your node's onion address. Web apps like RTL, Thunderhub and LNbits work the same way.
 
-You can access your MyNode Web Interface from anywhere using Tor if you are a Premium user. The device will open a secure Tor service for the user interface via Tor automatically.
+## Before You Start
 
-First, make sure you have Tor Browser installed via the instructions on the [Tor Setup](/tor/setup) page.
+- Tor Remote Access is turned on. It's on by default. See [Setting Up Tor Remote Access](/tor/setup).
+- [Tor Browser](https://www.torproject.org/download/) is installed on your computer, or Onion Browser on your iPhone or iPad. On Android, Tor Browser is in Google Play.
 
-Next, click on the Tor Services link under the Tor app on the main user interface screen.
+## Open the Web Interface
 
-<center>
-  <figure>
-    <img src="/images/remote-access-tor/web-gui-1.png" alt="Tor Onion Addresses section of the MyNode Tor page with the Show Onion URLs button highlighted, above a table listing MyNode Web, LND Hub, and other services with their ports" style="width: 300px;">
-  </figure>
-</center>
+1. While you're at home, open the MyNode home page and click **Tor Services** on the Tor tile.
+2. Click **Show Onion URLs**.
+3. In the **MyNode Web** row, copy the address, or click **QR** and scan it with your phone.
+4. Paste the address into Tor Browser.
 
-Then, click on the "Show Onion URLs" button and find the Onion URL for the MyNode Web service.
-
-Finally, open your Tor Browser app, copy the MyNode Web URL, and paste it into the Tor Browser URL bar.
+Save it as a bookmark in Tor Browser, so you don't need to be at home to find it next time.
 
 <center>
   <figure>
-    <img src="/images/remote-access-tor/web-gui-2.png" alt="Tor Browser loading the MyNode login page from an .onion address, with a password field and Login button" style="width: 300px;">
+    <img src="/images/remote-access-tor/web-gui-2.png" style="width: 400px;" alt="Tor Browser loading the MyNode login page from an .onion address, with a password field and Login button">
   </figure>
 </center>
 
-Your MyNode User Interface should appear!
+Log in with your MyNode password, the same as at home.
 
-For more information on Tor, visit [torproject.org](https://torproject.org).
+## Open Web Apps
+
+Each installed web app has its own row in the onion table, with a **Link** that opens it in Tor Browser. Some apps share the MyNode Web address on a different port, and some have their own address. Copy the full link, including the port.
+
+If a link doesn't load, try it with `https://` instead of `http://`. Some apps, like Lightning Terminal on port 8443, only accept HTTPS.
+
+## Tips
+
+- **Pages load slowly.** That's normal for Tor. The first page can take 30 seconds or more.
+- **`http://` is safe over Tor.** Tor encrypts the connection end to end. When you use `https://`, Tor Browser may show a certificate warning. You can accept it, since the connection is still encrypted by Tor.
+- **Don't share your onion addresses.** Anyone with the address can reach your login page.
