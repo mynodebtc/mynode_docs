@@ -1,6 +1,6 @@
 ---
 title: "My Device is stuck at Formatting Drive"
-description: "Resolve MyNode getting stuck while formatting the external drive during setup, by checking loose USB and SATA connections and ruling out a failing disk."
+description: "Fix MyNode when it's stuck on Drive Formatting during setup or keeps asking to format the drive. Check the connections, power, USB enclosure and the drive."
 tags:
 - "formatting drive"
 - "storage setup"
@@ -10,20 +10,38 @@ tags:
 
 # My Device is stuck at Formatting Drive
 
-Some users may encouter an issue where the first step of setting up the external drive for use by MyNode stalls and becomes stuck. This is likely due to wither a loose cable connection or a USB to SATA adapter that is not well supported by the Raspberry Pi operating system.
+When you set up a new data drive, MyNode formats it before anything else. This usually takes a few minutes or less.
 
-### Loose Connections
+<center>
+  <figure>
+    <img src="/images/troubleshooting/drive-formatting.png" style="width: 400px" alt="MyNode Drive Formatting screen reading MyNode is preparing the drive for use">
+  </figure>
+</center>
 
-Verify the connection between USB and the drive is secure as well as the connection between the SSD and the adapter. The SATA connection between the adapter and drive is a common place that can be a bit loose and cause the drive to not work properly. Try disconnecting and securely re-connecting the drive and adapter.
+If this screen doesn't change after 15 minutes, or you keep returning to **Drive Found**, MyNode can't write to the drive properly. The cause is usually the connection, the enclosure or the drive itself.
 
-### Solid State Drive
+These steps are for a new or empty drive. **If the drive already has your node's data, don't format it.** See [My Device cannot Find the Drive](/troubleshooting/drive-not-found).
 
-If you are using a solid state drive, the issue is more likely to be poor driver support for the specific USB -> SATA adapter you are using.
+## Step 1: Restart and Try Again
 
-To resolve this, you have two options. First, you can try plugging your drive into a USB 2 port (black) on the device. This will typically revert the driver back to the older, but more consistent, version and help avoid issues. If that doesn't work, or you want to continue using USB 3, try using a recommeded USB->SATA adapter that has worked well for users in the past.
+Reboot the device. If you can't reach the web page, disconnect the power, wait 10 seconds and reconnect it. When **Drive Found** appears, click **Format Drive** again.
 
-**Recommeded Adapters**
+## Step 2: Check the Connections
 
-+ [UGREEN External Drive Enclosure](https://amzn.to/3b2gowf)
+Shut down the device and reconnect the drive firmly at both ends. If it's in an enclosure or adapter, reseat the drive there too, since that connection often comes loose. Then try a different USB port and cable.
 
-After updating your drive connection, you may need to use the Format Drive option on the settings page to trigger it to re-format the external drive.
+## Step 3: Check the Power
+
+On a Raspberry Pi, use the official power supply for your model. A hard drive may need more power than the Pi can provide, so connect it through a [powered USB hub](https://amzn.to/3idx5bn) or use an SSD instead.
+
+## Step 4: Replace the Enclosure
+
+Some USB enclosures and adapters are unreliable with Linux. As a test, plug the drive into a black USB 2 port. If it formats there, the enclosure probably has a problem with USB 3, so replace it. This [UGREEN enclosure](https://amzn.to/3b2gowf) has worked well for MyNode users.
+
+## Step 5: Try the Drive on a Computer
+
+Connect the drive to another computer and format it there. If that fails too, the drive is faulty or write-protected, and needs to be replaced. If it works, connect it to your MyNode again. MyNode formats it once more for its own use.
+
+## Next Steps
+
+[Set up your node](/intro/getting-started)

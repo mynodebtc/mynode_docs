@@ -1,6 +1,6 @@
 ---
 title: "My Device is stuck at Copying Files"
-description: "Unstick QuickSync on MyNode when the copying files step stalls or restarts at zero percent, usually a power or disk speed problem during the large extraction."
+description: "Fix an older MyNode stuck at Copying Files. This was part of QuickSync, which has been removed. Move to the current version and sync Bitcoin normally."
 tags:
 - "setup issue"
 - "copying files"
@@ -10,29 +10,26 @@ tags:
 
 # My Device is stuck at Copying Files
 
-Some users may encouter an issue where the "copying files" step of QuickSync stalls and gets stuck or will get to a point and then restart from 0%. This is likely due to power or driver issues related to the external disk drive.
+**Copying Files** was a step in QuickSync, a feature of older MyNode versions that downloaded a ready-made copy of the blockchain. QuickSync has been removed from MyNode, which now always syncs directly from the Bitcoin network. If you see this screen, your device is running an old version.
 
-### Hard Disk Drive
+## Move to a Current Version
 
-If you are using a hard drive, you likely need to provide more power to the drive. Disk IO is very intense when extracting a 270+ GB file during the final stages of QuickSync and some drives draw more power than can be provided by a small device via USB. This can cause the device to hang or fail. It can also lead to data corruption, which can cause other issues down the line.
+The simplest fix is to put the latest MyNode on your boot drive. This doesn't erase your data drive.
 
-If you experience this issue and have a hard drive, try using a USB Y cable or powered USB hub to power the drive.
+1. Shut down the device, and remove the SD card or USB thumb drive that MyNode starts from.
+2. Flash it with the latest image. See [Upgrading by Re-flashing](/device/upgrading-device#upgrading-by-re-flashing-your-sd-card-or-os-drive).
+3. Put it back and start the device. Log in with `bolt`, and set a new password.
 
-A powered USB hub will let the drive pull power from two USB ports and a powered USB hub will provide an additional power supply for powering the drive. Here are two recommeded options.
+MyNode removes the leftover QuickSync files by itself, and Bitcoin syncs normally.
 
-+ [USB Y Cable](https://amzn.to/2SMixF7)  
-+ [Powered USB Hub](https://amzn.to/3idx5bn)
+## If Bitcoin doesn't Start or Sync
 
-Once updating your drive connection and power, it is recommended to reset the blockchain to restart QuickSync to avoid any issues with previously corrupted data.
+The interrupted copy may have left damaged files behind. See [My Device has a Bitcoin Error](/troubleshooting/bitcoin-error). If you have no data you need on the drive, **Reset Blockchain** gives you a clean start. See [Troubleshooting Bitcoin](/bitcoin/troubleshoot#reset-blockchain).
 
-### Solid State Drive
+## If the Problem was the Drive
 
-If you are using a solid state drive, power is probably NOT the issue. The issue is more likely to be poor driver support for the specific USB -> SATA adapter you are using.
+QuickSync often got stuck because of a slow drive, a weak power supply or a poor USB enclosure, and those also slow down a normal sync. See [Bitcoin is Syncing Slowly](/troubleshooting/bitcoin-sync-slow) and [My Data Drive is Slow or Failing](/troubleshooting/drive-health).
 
-To resolve this, you have two options. First, you can try plugging your drive into a USB 2 port (black) on the device. This will typically revert the driver back to the older, but more consistent, version and help avoid issues. If that doesn't work, or you want to continue using USB 3, try using a recommeded USB->SATA adapter that has worked well for users in the past.
+## Next Steps
 
-**Recommeded Adapters**
-
-+ [UGREEN External Drive Enclosure](https://amzn.to/3b2gowf)
-
-After updating your drive connection, it is recommended to reset the blockchain to restart IBD to avoid any issues with previously corrupted data.
+[Upgrade your MyNode](/device/upgrading-device)

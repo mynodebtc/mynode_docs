@@ -1,6 +1,6 @@
 ---
 title: "My Device cannot Find the Drive"
-description: "Fix MyNode failing to detect an attached data drive, usually caused by insufficient USB power or enclosure driver issues. A powered hub often solves it."
+description: "Fix MyNode when it's stuck on Looking for Drive or asks to format a drive that has your data. Check the cable, USB port, power, enclosure and the drive itself."
 tags:
 - "drive issue"
 - "storage"
@@ -10,32 +10,71 @@ tags:
 
 # My Device cannot Find the Drive
 
-Some users may encouter an issue where the drive cannot be found even though it is attached. This is likely due to power or driver issues related to the external disk drive.
+If MyNode can't find its data drive when it starts, it waits on this screen:
 
-## Hard Disk Drive
+<center>
+  <figure>
+    <img src="/images/troubleshooting/drive-looking.png" style="width: 400px" alt="MyNode screen reading Looking for Drive, Please attach a drive to your MyNode">
+  </figure>
+</center>
 
-If you are using a hard drive, you may need to provide more power to the drive. During disk startup it requires a large amount of power and this can cause the device to hang or fail. It can also lead to data corruption, which can cause other issues down the line.
+The cause is usually a loose cable, not enough power, or a USB enclosure that doesn't work well with Linux.
 
-If you experience this issue and have a hard drive, try using a USB Y cable or powered USB hub to power the drive.
+If the screen says **Repairing Drive** instead, MyNode has found the drive and is checking it. This can take several hours. Don't unplug anything.
 
-A powered USB hub will let the drive pull power from two USB ports and a powered USB hub will provide an additional power supply for powering the drive. Here are two recommeded options.
+## If MyNode Asks to Format the Drive
 
-+ [USB Y Cable](https://amzn.to/2SMixF7)  
-+ [Powered USB Hub](https://amzn.to/3idx5bn)
+MyNode may show **Drive Found** and offer to format a drive you've already been using. This means it can see the drive, but can't find your MyNode data on it.
 
-Once updating your drive connection and power, it is recommended to reset the blockchain to restart QuickSync to avoid any issues with previously corrupted data.
+<center>
+  <figure>
+    <img src="/images/troubleshooting/drive-format-prompt.png" style="width: 500px" alt="MyNode Drive Found screen saying a new drive has been detected and will be formatted, that all existing data will be lost, with Format Drive and Reboot buttons">
+  </figure>
+</center>
 
-Alternatively, you can try using a USB 2 port or different port on your device.
+**Don't click Format Drive if the drive holds your node's data.** It erases everything, including your Lightning wallet and channels. Click **Reboot**, then work through the steps below. A bad cable or weak power supply can cause this even when your data is fine.
 
-## Solid State Drive
+## Step 1: Check the Connections
 
-If you are using a solid state drive, power is probably NOT the issue. The issue is more likely to be poor driver support for the specific USB -> SATA adapter you are using.
+1. Shut down the device, or disconnect its power if you can't.
+2. Unplug the data drive and plug it back in firmly at both ends. If the drive sits in an enclosure or adapter, reseat it there too, since that connection often comes loose.
+3. Connect the drive directly to the device, without an unpowered USB hub.
+4. Start the device and give it a few minutes.
 
-To resolve this, you have two options. First, you can try plugging your drive into a USB 2 port (black) on the device. This will typically revert the driver back to the older, but more consistent, version and help avoid issues. If that doesn't work, or you want to continue using USB 3, try using a recommeded USB->SATA adapter that has worked well for users in the past.
+If the drive is inside a mini PC, open the case and check that it's seated properly. Also check that the BIOS lists the drive.
 
-**Recommeded Adapters**
+## Step 2: Try a Different Port and Cable
 
-+ [UGREEN External Drive Enclosure](https://amzn.to/3b2gowf)
+Try another USB port, then another cable. On a Raspberry Pi, the blue USB 3 ports are the right ones to use. As a test, try a black USB 2 port. If the drive works there, the enclosure probably has a problem with USB 3. USB 2 is too slow to keep using, so replace the enclosure.
 
-Once updating your drive connection, it is recommended to reset the blockchain to restart IBD to avoid any issues with previously corrupted data.
+## Step 3: Check the Power
 
+A drive that doesn't get enough power may not start, or may disconnect while it's running.
+
+- **On a Raspberry Pi**, use the official power supply for your model. See [My Device has a Voltage Error](/troubleshooting/voltage-error).
+- **Hard drives** need more power than SSDs, and often more than a Raspberry Pi can provide. Use a [powered USB hub](https://amzn.to/3idx5bn) or a [USB Y cable](https://amzn.to/2SMixF7), or better, replace the drive with an SSD.
+
+## Step 4: Replace the Enclosure
+
+Some USB enclosures and adapters are unreliable with Linux. This [UGREEN enclosure](https://amzn.to/3b2gowf) has worked well for MyNode users.
+
+On a Raspberry Pi 4, also check **Enable UAS USB Driver** in the Data Drive section of the Settings page, if you can get to it. It's off by default. If you turned it on, turn it off again.
+
+## Step 5: Test the Drive on a Computer
+
+Connect the drive to another computer. MyNode drives use a Linux format, so Windows and macOS can't open them and may offer to format or initialize the drive. **Always decline.** You're only checking whether the computer detects a drive of the right size.
+
+- **Not detected:** the drive or enclosure has failed. Try the drive in another enclosure before you give up on it.
+- **Detected:** the drive works at a basic level. Go back over the cable, port and power on your MyNode.
+
+If the drive has failed, see [Replacing a Failing Drive](/troubleshooting/drive-health#replacing-a-failing-drive).
+
+## If the Drive Disconnects While Running
+
+MyNode reboots by itself if the data drive disappears, so a drive that keeps disconnecting looks like random reboots. The fixes are the same: check the cable, power and enclosure.
+
+Once the drive is stable, run a **Full Data Drive Filesystem Check** from the Settings page, because sudden disconnects can damage data. See [My Device has a Filesystem Error](/troubleshooting/fsck-error).
+
+## Next Steps
+
+[Test your data drive's speed and health](/troubleshooting/drive-health)

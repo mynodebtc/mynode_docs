@@ -1,6 +1,6 @@
 ---
 title: "My Device has an SD Card Error"
-description: "Handle the SD Card Error state on MyNode, where the card has become read-only or unreadable, by remounting it or reflashing a replacement card to recover."
+description: "Fix the MyNode OS Drive Error, shown when the SD card or USB boot drive becomes read-only. Reboot, then flash a new card without losing your node's data."
 tags:
 - "SD card"
 - "read-only error"
@@ -10,43 +10,49 @@ tags:
 
 # My Device has an SD Card Error
 
-If your device gets into a state indicating "SD Card Error" it means an error has been detected on the SD card and the device cannot properly read and write data.
+MyNode runs from an SD card, or from a USB thumb drive on a mini PC. If that drive becomes read-only, MyNode can't save settings or run properly. SD cards and thumb drives wear out, so this is fairly common on older devices.
 
-The error will popup and appear like one of these screenshots.
+Your blockchain, Lightning and app data are on the separate data drive, so this error doesn't affect them.
 
-**Screenshot 1**
+## Which Message Do You See?
+
+**OS Drive Error** means the drive is read-only now, and your node can't run:
+
 <center>
   <figure>
-    <img src="/images/troubleshooting/warning_sd_card_readonly_1.png" alt="SD Card Read Only Error">
+    <img src="/images/troubleshooting/os-drive-readonly.png" style="width: 500px" alt="MyNode OS Drive Error screen reading The root filesystem is read only. Your SD card or USB thumbdrive may be corrupt">
   </figure>
 </center>
 
-**Screenshot 2**
+**A warning on the home page** means the drive was read-only when the device started, but MyNode made it writable again. Your node still works, but the drive may be starting to fail:
+
 <center>
   <figure>
-    <img src="/images/troubleshooting/warning_sd_card_readonly_2.png" alt="SD Card Read Only Error">
+    <img src="/images/troubleshooting/warning_sd_card_readonly_1.png" style="width: 700px" alt="MyNode home page with a warning that there may be an error with the filesystem on the OS drive, which was mounted as read-only and has been updated to read/write">
   </figure>
 </center>
 
-## Step 1
+## Step 1: Reboot
 
-First, try rebooting the device and monitor to see if the error comes back. If so, there may be corruption on the SD card preventing it from working properly.
+Reboot from the Settings page, or disconnect the power for 10 seconds if the page doesn't work. If the message doesn't come back, keep using your node, but have a spare SD card or thumb drive ready.
 
-## Step 2 - Re-flash the SD card
+## Step 2: Flash a New Card or Thumb Drive
 
-The next thing to try is re-flashing the SD card. This will clear any corrupt data and write a fresh MyNode operating system to the SD card. All critical data is saved on the external drive, so you will not lose your Bitcoin or Lightning data.
+If the error returns, write a fresh copy of MyNode. Use a new card or thumb drive if you can, because one that has become read-only often fails again. Choose 32 GB or larger, from a well-known brand.
 
-Detailed instructions available on the <a href="https://mynodebtc.com/download">download</a> page.
+1. Flash the latest MyNode image onto it. See [Flash MyNode OS Image](/advanced/flash-os-drive).
+2. Shut down the device, and disconnect the power.
+3. Swap the old card or thumb drive for the new one, and reconnect the power.
+4. Log in with the default password, `bolt`, and set a new one.
 
-- Shutdown device using the button on the settings page
-- Remove SD Card from Device
-- Re-flash the SD Card
-- Insert SD card back into the device
-- Power device back on (may need to remove and re-connect power cable)
-- Your password will also be reset to "bolt"!
+MyNode finds your data drive and picks up where it left off. Some apps may need to be reinstalled, and your device may get a new IP address. See [Find your Device's IP Address](/advanced/find-device-ip).
 
-Note: This process may cause your device to get a new IP address.
+If MyNode shows **Drive Found** and asks to format your data drive, **don't format it**. See [My Device cannot Find the Drive](/troubleshooting/drive-not-found#if-mynode-asks-to-format-the-drive).
 
-## Step 3 - Replace the SD card
+## Step 3: Check the Power
 
-If that still does not work, your SD card may have gone bad. You can easily get back up and running by replacing the SD card and repeating step 2.
+If a new card fails as well, a weak power supply may be corrupting it. See [My Device has a Voltage Error](/troubleshooting/voltage-error). Always shut down from the Settings page before you unplug the device.
+
+## Next Steps
+
+[Back up and move your node](/device/backup-and-migrate)

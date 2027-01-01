@@ -30,9 +30,17 @@ You can check usage at any time on the Status page, under System. **Data Disk** 
   </figure>
 </center>
 
-If your data drive runs out of space completely, Bitcoin and other apps stop working properly. Deal with the warning before that happens.
+If only about 2 GB is left, MyNode stops Bitcoin and most apps to protect your data, and shows this screen until you free some space or move to a larger drive:
 
-If it's the **OS Disk** that's full instead, see [SD Card Full Error](/troubleshooting/sd-card-full-error).
+<center>
+  <figure>
+    <img src="/images/troubleshooting/drive-full-screen.png" style="width: 500px" alt="MyNode Drive Full screen saying the device has stopped running most apps until more free space is available, with a link to the Clone Tool">
+  </figure>
+</center>
+
+Deal with the warning before that happens.
+
+If it's the **OS Disk** that's full instead, see [My Device has SD Card Full Warning](/troubleshooting/sd-card-full-error).
 
 ## What Uses the Space
 

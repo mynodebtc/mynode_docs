@@ -1,6 +1,6 @@
 ---
 title: "My Device has a Filesystem Error"
-description: "Repair the filesystem or fsck error MyNode reports when it detects corruption on the external drive, and decide when the disk needs replacing instead."
+description: "Understand the MyNode filesystem error warning. Read the fsck result code, run a full data drive check, and find out why the error keeps coming back."
 tags:
 - "filesystem error"
 - "disk repair"
@@ -10,40 +10,56 @@ tags:
 
 # My Device has a Filesystem Error
 
-If your device displays a message indicating a filesystem or "fsck" error, it means the device has automatically detected an error on the external drive. In many cases, it will automatically resolve the issue and you will need to click "OK" to dismiss the message.
-
-The error will popup and appear like this on the main MyNode page.
+MyNode checks the data drive for errors every time it starts, and repairs what it can. If it finds a problem, the home page shows a warning with the results:
 
 <center>
   <figure>
-    <img src="/images/troubleshooting/fsck.png" alt="Filesystem warning">
+    <img src="/images/troubleshooting/fsck-warning.png" style="width: 700px" alt="Warning on the MyNode home page saying there may be an error with the filesystem on your drive, with the check results ending in Code: 1, and an OK button">
   </figure>
 </center>
 
-## Concern
+The warning often means the problem is already fixed. If you've only seen it once, especially after a power cut, click **OK** and carry on.
 
-While data corrption is not a good thing, if this issue has only happened once, it may be nothing to worry about. If the message has appeared several times, it may warrant more investigation.
+## Read the Result
 
-If the issue has appeared multiple times and you do not believe the hardware to be bad, you may need to reformat the external drive to get back to working condition. Some data corruption cannot be automatically recovered. This option is available via the settings page.
+The **Code** at the end of the results tells you what happened:
 
-## Causes
+| Code | Meaning | What to do |
+|---|---|---|
+| **1** | Errors were found and repaired | Click **OK**. Nothing else is needed unless it comes back |
+| **2** or **3** | Errors were repaired, and a reboot is needed | Reboot your device |
+| **4** or higher | Some errors weren't repaired, or the check couldn't finish | Run a full check |
 
-### Power Outages
+## Run a Full Check
 
-First, this issue can be caused by power outages when the drive was in the middle of writing a file and power was lost. If that is the case or your area experiences frequent power outages, you may want to look into putting your device on a battery backup to prevent data corruption.
+1. Open the **Settings** page and find the **Data Drive** section.
+2. Next to **Full Data Drive Filesystem Check**, click **Run Full Check**. Your device reboots.
+3. Wait while it shows **Repairing Drive**. It usually takes a few minutes, but can take a couple of hours on a damaged drive.
+4. Read the results on the home page. You can see them again later under **Last Results**.
 
-### Unsupported USB -> SATA Adapter
+<center>
+  <figure>
+    <img src="/images/troubleshooting/drive-check-settings.png" style="width: 700px" alt="Data Drive settings with a switch for Automatically Check Data Drive, and Full Data Drive Filesystem Check with Last Results and a Run Full Check button">
+  </figure>
+</center>
 
-Your drive may be suffering from a USB -> SATA adapter that is not well supported. Try replacing it with one that has been well tested.
+Leave **Automatically Check Data Drive** turned on, so MyNode keeps finding problems early.
 
-**Recommeded Adapters**
+## If the Warning Keeps Coming Back
 
-+ [UGREEN External Drive Enclosure](https://amzn.to/3b2gowf)
+Something is damaging the drive's data. Check these, most likely first:
 
-### Failing Drive
+- **Power cuts:** always shut down from the Settings page instead of unplugging the device. If you lose power often, a battery backup (UPS) helps.
+- **The USB enclosure or cable:** try different ones. This [UGREEN enclosure](https://amzn.to/3b2gowf) has worked well for MyNode users.
+- **A weak power supply:** see [My Device has a Voltage Error](/troubleshooting/voltage-error).
+- **A failing drive:** run the drive's health test. See [My Data Drive is Slow or Failing](/troubleshooting/drive-health).
 
-This issue can also be caused by a failing drive. This can be a hardware failure or by corruption that cannot be automatically recovered.
+## If Bitcoin Stops Working
 
-### Hardware Failure
+A repair fixes the filesystem, but can't recover data that was already lost. If Bitcoin doesn't start afterwards, see [My Device has a Bitcoin Error](/troubleshooting/bitcoin-error).
 
-Finally, this can be caused by other hardware going bad. It can be related to power supply problems, a bad device, or the drive itself going bad. To verify other hardware is working, you can detach the drive and let the device run for 24-48 hours while monitoring the uptime on the settings page. Verify the uptime does not get reset back to 0, indicating the device rebooted on its own.
+If the drive is healthy but errors remain after a full check, formatting it is the last resort. This erases all your data, so read [Format the Drive](/troubleshooting/drive-readonly-error#last-resort-format-the-drive) first.
+
+## Next Steps
+
+[Test your data drive's speed and health](/troubleshooting/drive-health)

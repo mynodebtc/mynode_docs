@@ -1,6 +1,6 @@
 ---
 title: "My Device has a Drive Error"
-description: "Resolve the Drive Error state on MyNode, where the external disk has gone read-only or is failing, so the node can write blockchain and wallet data again."
+description: "Fix the MyNode Drive Error screen, shown when the data drive becomes read-only. Reboot, run a full filesystem check, then check the cable, enclosure and drive."
 tags:
 - "drive error"
 - "storage"
@@ -10,48 +10,75 @@ tags:
 
 # My Device has a Drive Error
 
-If your device gets into a state indicating "Drive Error" it means an error has been detected on the external drive and the device cannot properly read and write data.
-
-The error will popup and appear like this.
+If your data drive becomes read-only, MyNode can't save anything to it and shows this screen:
 
 <center>
   <figure>
-    <img src="/images/troubleshooting/warning_drive_readonly_1.png" alt="Drive Read Only Error">
+    <img src="/images/troubleshooting/drive-readonly.png" style="width: 500px" alt="MyNode Drive Error screen reading The external drive filesystem is read only. Try rebooting the device">
   </figure>
 </center>
 
-## Step 1
+Linux switches a drive to read-only when it finds a problem, to protect the data on it. The cause is usually a filesystem error, a poor USB connection or a failing drive.
 
-First, try rebooting the device and monitor to see if the error comes back. If so, there may be corruption on the external drive preventing it from working properly.
+## Step 1: Reboot
 
-## Step 2 - Remount the External Drive
+Reboot from the **Settings** link at the bottom of the page. MyNode checks the drive as it starts, and repairs most problems. If you see **Repairing Drive**, let it finish. This can take several hours.
 
-The next thing to try is to remount the external drive via the settings page. Under the Advanced section, there is a button to remount the drive, which may make it read/write again and ready for use.
+If the error doesn't come back, you may not need to do anything else. Keep an eye on the **Data Drive** check on the Status page.
+
+## Step 2: Run a Full Filesystem Check
+
+The check at startup can skip a drive that looks clean. To check everything, go to the **Data Drive** section of the Settings page and click **Run Full Check**. Your device reboots, and shows the results on the home page when it's done.
 
 <center>
   <figure>
-    <img src="/images/troubleshooting/warning_drive_readonly_2.png" alt="Remount Button Image">
+    <img src="/images/troubleshooting/drive-check-settings.png" style="width: 700px" alt="Data Drive settings with a switch for Automatically Check Data Drive, and Full Data Drive Filesystem Check with a Run Full Check button">
   </figure>
 </center>
 
-## Step 3 - Investigate the USB adapter
+See [My Device has a Filesystem Error](/troubleshooting/fsck-error) for what the results mean.
 
-If that still does not work, your drive may be suffering from a USB -> SATA adapter that is not well supported. Try replacing it with one that has been well tested.
+## Step 3: Check the Cable, Enclosure and Power
 
-**Recommeded Adapters**
+If the error comes back, the connection to the drive may be unreliable.
 
-+ [UGREEN External Drive Enclosure](https://amzn.to/3b2gowf)
+- Try a different cable and USB port.
+- Replace the USB enclosure or adapter. This [UGREEN enclosure](https://amzn.to/3b2gowf) has worked well for MyNode users.
+- On a Raspberry Pi, use the official power supply. See [My Device has a Voltage Error](/troubleshooting/voltage-error).
 
-## Step 4 - Format the Drive
-
-In some cases, the data on the external drive has been corrupted causing the drive to be unusable. This may have been caused by power outages or certain hardware, like from step 3. In this case, you can format the drive to get back up and running.
-
-**NOTE:** Ensure you have backed up all wallet information, seed phrases, and static channel backup files prior to formatting your drive. This action CANNOT be undone!
+MyNode may also show this warning on the home page when it sees repeated read or write problems:
 
 <center>
   <figure>
-    <img src="/images/troubleshooting/warning_drive_readonly_3.png" alt="Format Drive Button Image">
+    <img src="/images/troubleshooting/usb-error.png" style="width: 700px" alt="USB Error Detected warning on the MyNode home page saying the USB to SATA adapter may be having issues or it may be a bad USB cable, with an OK button">
   </figure>
 </center>
 
-After rebooting, the drive will format and your device will begin syncing the blockchain again. If you had a Lighting wallet, you can re-import the wallet by following the [Restore Lightning Wallet](/lightning/restore) guide.
+## Step 4: Test the Drive
+
+Run the health test in the Data Drive section of the Settings page. If the drive is failing, back up your Lightning node and replace the drive soon. See [My Data Drive is Slow or Failing](/troubleshooting/drive-health).
+
+## Make the Drive Writable for Now
+
+**Remount Data Drive** on the Settings page tries to make the drive writable again without a reboot. It doesn't repair anything, so the error is likely to come back. It's useful if you need the drive to work briefly, such as to make a backup.
+
+<center>
+  <figure>
+    <img src="/images/troubleshooting/drive-remount-setting.png" style="width: 700px" alt="Remount Data Drive setting, which attempts to remount the data drive as read/write if it is read-only, with a Remount Drive button">
+  </figure>
+</center>
+
+## Last Resort: Format the Drive
+
+If the drive is healthy but its data can't be repaired, you can format it and start over.
+
+**This erases everything on the drive**, including the blockchain, your Lightning wallet and channels, and all app data. Make sure you have your Lightning seed phrase and channel backup first. See [Backing Up a Lightning Node](/lightning/backups).
+
+1. In the Data Drive section of the Settings page, click **Format Drive** and enter your password. Your device reboots.
+2. When **Drive Found** appears, click **Format Drive** to confirm.
+3. Let Bitcoin sync again from the beginning.
+4. [Restore your Lightning wallet](/lightning/restore).
+
+## Next Steps
+
+[Test your data drive's speed and health](/troubleshooting/drive-health)
