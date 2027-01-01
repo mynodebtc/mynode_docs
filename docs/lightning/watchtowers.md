@@ -58,7 +58,6 @@ Backups only start from the point when you add a tower. Older channel states are
 
 - Use a tower that isn't on the same device or the same internet connection as your node. A tower that goes down along with your node doesn't help.
 - Pick someone you trust to keep it running, such as a friend who also runs a node. You can add more than one.
-- [Premium+](/premium_plus/premium_plus) includes a watchtower that you can turn on from your Premium+ settings once your [device is connected](/premium_plus/connect).
 
 ## Run a Watchtower (Server)
 
