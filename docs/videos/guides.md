@@ -15,6 +15,8 @@ A number of video guides have been created by the amazing MyNode community detai
 Ministry of Nodes - <a href="https://youtube.com/playlist?list=PLCRbH-IWlcW0KP8DxyWWrqahGafZyV2HR" target="_blank">MyNode Series</a>
 
 ## Setup and Basics
+Build Your Own Device - <a href="https://youtu.be/PEN07pzOjwY" target="_blank">MyNode</a>
+
 Parts and Assembly - <a href="https://youtu.be/GMovZg_3ERs" target="_blank">BTC Sessions</a> | <a href="https://www.youtube.com/watch?v=HlCFa4y8Zis&list=PLCRbH-IWlcW0KP8DxyWWrqahGafZyV2HR" target="_blank">Ministry of Nodes</a>
 
 Connecting to your MyNode - <a href="https://youtu.be/pyylkpR4DDk" target="_blank">BTC Sessions</a> | <a href="https://www.youtube.com/watch?v=u5nlo5NOT2Q&list=PLCRbH-IWlcW0KP8DxyWWrqahGafZyV2HR" target="_blank">Ministry of Nodes</a>

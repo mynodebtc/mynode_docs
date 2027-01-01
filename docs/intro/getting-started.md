@@ -32,6 +32,14 @@ Select your MyNode device or "Build Your Own" to get setup steps specific to you
 
 <div class="mn-tabs-panel" data-tab-panel="gs-tab-build">
 
+Prefer to watch first? This video goes from flashing the thumbdrive to your MyNode home page in under two minutes.
+
+<center>
+  <figure>
+    <a href="https://youtu.be/PEN07pzOjwY" target="_blank"><img src="/images/getting-started/build-your-node-video.jpg" width="560" alt="Watch the video: Build your own Bitcoin node with MyNode on a Raspberry Pi or a mini PC"></a>
+  </figure>
+</center>
+
 **Acquire Parts**
 
 First, you need to acquire parts to assemble the device. A full parts list can be found on the <a href="https://mynodebtc.com/download" target="_blank">MyNode download page</a>.
